@@ -1,0 +1,14 @@
+{
+  "name": "tuplepress",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline Solidity ABI field guide, positional JSON examples, and Markdown documentation.",
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "test": "node --test tests/core.test.cjs",
+    "check": "node scripts/build.cjs --check"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
