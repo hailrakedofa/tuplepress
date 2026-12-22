@@ -1,0 +1,144 @@
+{
+  "contractName": "Waypost Registry",
+  "abi": [
+    {
+      "type": "function",
+      "name": "record",
+      "stateMutability": "nonpayable",
+      "inputs": [
+        {
+          "name": "stops",
+          "type": "tuple[]",
+          "components": [
+            {
+              "name": "stationId",
+              "type": "uint32"
+            },
+            {
+              "name": "fix",
+              "type": "tuple",
+              "components": [
+                {
+                  "name": "north",
+                  "type": "int32"
+                },
+                {
+                  "name": "east",
+                  "type": "int32"
+                }
+              ]
+            },
+            {
+              "name": "callsigns",
+              "type": "string[]"
+            }
+          ]
+        },
+        {
+          "name": "notebook",
+          "type": "bytes8"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "saved",
+          "type": "uint256"
+        },
+        {
+          "name": "receipt",
+          "type": "bytes4"
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "record",
+      "stateMutability": "nonpayable",
+      "inputs": [
+        {
+          "name": "stationId",
+          "type": "uint32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "saved",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "lookup",
+      "stateMutability": "view",
+      "inputs": [
+        {
+          "name": "stationId",
+          "type": "uint32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "position",
+          "type": "tuple",
+          "components": [
+            {
+              "name": "north",
+              "type": "int32"
+            },
+            {
+              "name": "east",
+              "type": "int32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "event",
+      "name": "StationLogged",
+      "anonymous": false,
+      "inputs": [
+        {
+          "name": "stationId",
+          "type": "uint32",
+          "indexed": true
+        },
+        {
+          "name": "operator",
+          "type": "address",
+          "indexed": true
+        },
+        {
+          "name": "callsign",
+          "type": "string",
+          "indexed": false
+        }
+      ]
+    },
+    {
+      "type": "error",
+      "name": "UnknownStation",
+      "inputs": [
+        {
+          "name": "stationId",
+          "type": "uint32"
+        }
+      ]
+    },
+    {
+      "type": "constructor",
+      "stateMutability": "nonpayable",
+      "inputs": [
+        {
+          "name": "registryOwner",
+          "type": "address"
+        }
+      ]
+    },
+    {
+      "type": "receive",
+      "stateMutability": "payable"
+    }
+  ]
+}
